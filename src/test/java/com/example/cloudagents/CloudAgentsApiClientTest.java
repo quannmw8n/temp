@@ -53,7 +53,7 @@ class CloudAgentsApiClientTest {
 
         RecordedRequest request = server.takeRequest();
         assertEquals("GET", request.getMethod());
-        assertEquals("/v0/agents?limit=10&cursor=c1&prUrl=https%3A%2F%2Fgithub.com%2Forg%2Frepo%2Fpull%2F1", request.getPath());
+        assertEquals("/v0/agents?limit=10&cursor=c1&prUrl=https://github.com/org/repo/pull/1", request.getPath());
         assertTrue(request.getHeader("Authorization").startsWith("Basic "));
         assertEquals("application/json", request.getHeader("Accept"));
     }
@@ -113,7 +113,7 @@ class CloudAgentsApiClientTest {
 
         RecordedRequest request = server.takeRequest();
         assertEquals(
-                "/v0/agents/bc_id/artifacts/download?path=%2Fopt%2Fcursor%2Fartifacts%2Fscreenshot.png",
+                "/v0/agents/bc_id/artifacts/download?path=/opt/cursor/artifacts/screenshot.png",
                 request.getPath());
     }
 }
